@@ -16,9 +16,9 @@
 
 I am a software engineer specializing in architecting, integrating, and optimizing **production-grade LLM systems, neural networks, MLOps, and LLMOps platforms**.
 
-This portfolio brings together **15 complete, standalone engineering ecosystems** built from the ground up to solve core production challenges in applied AI:
+This portfolio brings together **14 complete, standalone engineering ecosystems** built from the ground up to solve core production challenges in applied AI:
 - **Multi-Agent Orchestration & Distributed Protocols**: Strict finite state machines (FSMs), distributed FIPA Contract Net auctions, directed acyclic graphs (DAGs) with parallel wave execution, 2026 Model Context Protocol (**MCP SDK v2.3+**, **SEP-1865 `ui://` MCP Apps**, **Elicitation**, **SEP-1686 Durable Tasks**), and cryptographically tamper-evident execution logs.
-- **High-Precision RAG & Cognitive Memory**: Two-stage retrieval with HyDE, contextual cross-encoder reranking, Reciprocal Rank Fusion (RRF), O(N log K) min-heap Top-K selection, and continuous temporal memory decay modeled after the Ebbinghaus forgetting curve.
+- **Tri-Modal Agentic GraphRAG, Multi-Format OCR & Cognitive Memory**: LangGraph conversational orchestration unifying **OpenSearch** Apache 2.0 hybrid search (BM25 PT/EN + HNSW kNN), **Neo4j Community** 2-hop **GraphRAG** with community detection, **RapidOCR ONNX** & security-hardened recursive `.zip` ingestion across 7+ file formats, Weighted Tri-Modal RRF, O(N log K) min-heap reranking, **3-tier Cognitive Memory** (Redis short-term + PostgreSQL long-term + Ebbinghaus forgetting curve + SIMD NumPy MMR), **Arize Phoenix** OTel tracing, and automated 4-way RAG evaluation.
 - **Factual Safety, Moderation & Guardrails**: Direct and indirect prompt-injection defense, Llama-Guard 3 risk classification, single-pass O(|T|) reversible PII redaction, and Base64 payload inspection.
 - **Non-Autoregressive System-1 Neural Decision & Calibration**: Single-pass inference under 5 ms with zero metered output tokens, structured decision primitives (`choice`, `noul`, `score`), post-hoc RLCD calibration, and inline RAG verification (`JevEval`).
 - **Level-2 MLOps & Open-Source Multimodal LLMOps**: End-to-end predictive and generative lifecycle governance unifying **Feast Feature Store**, **DVC/CML**, **MLflow**, **Apache Airflow**, **Kubeflow**, **Whisper ASR**, **ONNX Runtime**, and concurrent **Text, Audio, Image, and Video** fusion with cross-modal synergy detection, automated drift-triggered retraining, and FinOps/GDPR/LGPD governance.
@@ -26,7 +26,7 @@ This portfolio brings together **15 complete, standalone engineering ecosystems*
 
 ---
 
-## 📋 Master Summary of the 15 Ecosystem Repositories
+## 📋 Master Summary of the 14 Ecosystem Repositories
 
 | # | Repository | Architectural Domain | Key Algorithm / Data Structure | Core Stack |
 | :---: | :--- | :--- | :--- | :--- |
@@ -35,57 +35,56 @@ This portfolio brings together **15 complete, standalone engineering ecosystems*
 | **03** | [**`llm-a2a-protocol`**](#13-llm-a2a-protocol) | Distributed Agent-to-Agent Protocol | Multi-Attribute FIPA Contract Net Auction & TTL | FIPA ACL, Redis, CloudEvents, FastAPI |
 | **04** | [**`llm-tool-calling`**](#14-llm-tool-calling) | Structured Tool Invocation | `graphlib` Topological DAG, Parallel Waves & Fail-Fast Skip | Tool Engine, OpenTelemetry, MLflow |
 | **05** | [**`llm-mcp-platform`**](#15-llm-mcp-platform) | Full-Spectrum 2026 MCP Platform | Stateless Streamable HTTP, SEP-1865 `ui://` Apps, Resolve/Elicit DAG & OAuth 2.1 CIMD | Python MCP SDK v2.3+, FastAPI, Pydantic v2 |
-| **06** | [**`llm-rag`**](#21-llm-rag) | Dense Retrieval & Reranking | Top-K Min-Heap O(N log K), RRF, HyDE & Cross-Encoder | Qdrant, HyDE, Cross-Encoder, FastAPI |
-| **07** | [**`llm-agent-memory`**](#22-llm-agent-memory) | Temporal Cognitive Memory | Ebbinghaus Decay & SIMD NumPy MMR | Qdrant, Redis, Vectorized MMR, FastAPI |
-| **08** | [**`llm-semantic-router`**](#23-llm-semantic-router) | Cascade Router & Semantic Cache | O(1) LRU Cache with TTL & BLAS Cosine Similarity | Qdrant, Cascade Routing, FastAPI |
-| **09** | [**`llm-llmops`**](#31-llm-llmops) | Enterprise AI Gateway & LLMOps | O(1) Token Bucket, Circuit Breaker & Quality Gates | Langfuse, Token Bucket, FastAPI |
-| **10** | [**`llm-guardrails-proxy`**](#32-llm-guardrails-proxy) | Factual Safety & Moderation | Single-Pass O(\|T\|) Regex, Atomic De-Anonymizer & Llama-Guard | Llama-Guard 3, PII Vault, FastAPI |
-| **11** | [**`llm-eval-suite`**](#41-llm-eval-suite) | Offline Evaluation & LLM Judges | Atomic Claim Decomposition & Cohen's Kappa | RAGAS, DeepEval, G-Eval CoT, FastAPI |
-| **12** | [**`llm-synthetic-data`**](#42-llm-synthetic-data) | Synthetic Data & Curation | Sub-Quadratic MinHash LSH O(N * K) & Anti-Loop Filter | Evol-Instruct, MinHash LSH, QLoRA |
-| **13** | [**`llm-create-model`**](#43-llm-create-model) | Neural Networks & Pre-Training | Decoder-Only Transformer, Causal Attention & Top-P | PyTorch, RMSNorm, MLflow, FastAPI |
-| **14** | [**`llm-jev-engine`**](#51-llm-jev-engine) | System-1 Neural Decision & Calibration | Choice/Noul/Score Primitives, RLCD Calibration & JevEval | NumPy SIMD, FastAPI, Pydantic v2, Prometheus |
-| **15** | [**`llm-mlops-multimodal-platform`**](#61-llm-mlops-multimodal-platform) | Level-2 MLOps & Multimodal LLMOps | Feast PIT Join O(Q log M), PSI/KS Drift, LoRA & Audio/Video/ONNX Fusion | Feast, DVC/CML, MLflow, Airflow, Whisper, ONNX |
+| **06** | [**`llm-agentic-graphrag`**](#21-llm-agentic-graphrag) | Tri-Modal GraphRAG, OCR & Cognitive Memory | Tri-Modal RRF O(D+S+G+N log K), 2-Hop Cypher GraphRAG, Ebbinghaus Decay, SIMD MMR & Safe ZIP/ONNX OCR | OpenSearch, Neo4j, LangGraph, RapidOCR, FastEmbed, Phoenix, FastAPI |
+| **07** | [**`llm-semantic-router`**](#22-llm-semantic-router) | Cascade Router & Semantic Cache | O(1) LRU Cache with TTL & BLAS Cosine Similarity | Qdrant, Cascade Routing, FastAPI |
+| **08** | [**`llm-llmops`**](#31-llm-llmops) | Enterprise AI Gateway & LLMOps | O(1) Token Bucket, Circuit Breaker & Quality Gates | Langfuse, Token Bucket, FastAPI |
+| **09** | [**`llm-guardrails-proxy`**](#32-llm-guardrails-proxy) | Factual Safety & Moderation | Single-Pass O(\|T\|) Regex, Atomic De-Anonymizer & Llama-Guard | Llama-Guard 3, PII Vault, FastAPI |
+| **10** | [**`llm-eval-suite`**](#41-llm-eval-suite) | Offline Evaluation & LLM Judges | Atomic Claim Decomposition & Cohen's Kappa | RAGAS, DeepEval, G-Eval CoT, FastAPI |
+| **11** | [**`llm-synthetic-data`**](#42-llm-synthetic-data) | Synthetic Data & Curation | Sub-Quadratic MinHash LSH O(N * K) & Anti-Loop Filter | Evol-Instruct, MinHash LSH, QLoRA |
+| **12** | [**`llm-create-model`**](#43-llm-create-model) | Neural Networks & Pre-Training | Decoder-Only Transformer, Causal Attention & Top-P | PyTorch, RMSNorm, MLflow, FastAPI |
+| **13** | [**`llm-jev-engine`**](#51-llm-jev-engine) | System-1 Neural Decision & Calibration | Choice/Noul/Score Primitives, RLCD Calibration & JevEval | NumPy SIMD, FastAPI, Pydantic v2, Prometheus |
+| **14** | [**`llm-mlops-multimodal-platform`**](#61-llm-mlops-multimodal-platform) | Level-2 MLOps & Multimodal LLMOps | Feast PIT Join O(Q log M), PSI/KS Drift, LoRA & Audio/Video/ONNX Fusion | Feast, DVC/CML, MLflow, Airflow, Whisper, ONNX |
 
 ---
 
 ## 🏛️ Enterprise AI Ecosystem Topology
 
-The diagram below illustrates how these 15 subsystems integrate to form a unified, production-ready enterprise AI platform:
+The diagram below illustrates how these 14 subsystems integrate to form a unified, production-ready enterprise AI platform:
 
 ```mermaid
 graph TD
-    Client([👤 API Consumer / Application]) --> LLMOpsGateway[🏆 09. llm-llmops<br/>Unified Gateway & Quality Gates]
-    LLMOpsGateway --> Guardrails[🛡️ 10. llm-guardrails-proxy<br/>Llama-Guard + Single-Pass PII Vault]
-    Guardrails --> Router[🔀 08. llm-semantic-router<br/>Cascade Selector + LRU Semantic Cache]
-    Router --> JevEngine[⚡ 14. llm-jev-engine<br/>System-1 Decision Primitives + RLCD Calibration]
+    Client([👤 API Consumer / Application]) --> LLMOpsGateway[🏆 08. llm-llmops<br/>Unified Gateway & Quality Gates]
+    LLMOpsGateway --> Guardrails[🛡️ 09. llm-guardrails-proxy<br/>Llama-Guard + Single-Pass PII Vault]
+    Guardrails --> Router[🔀 07. llm-semantic-router<br/>Cascade Selector + LRU Semantic Cache]
+    Router --> JevEngine[⚡ 13. llm-jev-engine<br/>System-1 Decision Primitives + RLCD Calibration]
 
-    subgraph "Core Agent Runtime, Protocols & Memory"
+    subgraph "Core Agent Runtime, Protocols & Cognitive GraphRAG"
         Router --> SalesAgent[🤖 01. llm-sales-agent<br/>LangGraph + PPR Graph-RAG + FSM]
         Router --> Orchestrator[⚡ 02. llm-antigravity-orchestrator<br/>Google AGY SDK + SHA-256 Audit Chain]
         Router --> A2A[🌐 03. llm-a2a-protocol<br/>FIPA Contract Net + Weighted Utility]
         Router --> ToolCalling[🛠️ 04. llm-tool-calling<br/>DAG Topological Sorter + Wave Parallelism]
         Router --> MCPPlatform[🔌 05. llm-mcp-platform<br/>MCP v2.3+ + SEP-1865 Apps + OAuth 2.1 CIMD]
+        Router --> GraphRAG[🧠 06. llm-agentic-graphrag<br/>OpenSearch Hybrid + Neo4j GraphRAG + OCR/ZIP + Ebbinghaus Memory]
 
-        SalesAgent --> RAG[🔍 06. llm-rag<br/>Heap Top-K + RRF + Cross-Encoder]
-        SalesAgent --> Memory[🧠 07. llm-agent-memory<br/>Ebbinghaus Decay + SIMD MMR]
+        SalesAgent --> GraphRAG
     end
 
     subgraph "MLOps Level-2 & Multimodal Engines"
-        Router --> OmniPulse[🎙️ 15. llm-mlops-multimodal-platform<br/>MLOps Level-2 + Multimodal Audio/Video/Vision LLMOps]
+        Router --> OmniPulse[🎙️ 14. llm-mlops-multimodal-platform<br/>MLOps Level-2 + Multimodal Audio/Video/Vision LLMOps]
     end
 
     subgraph "Offline Evaluation & Synthetic Data"
-        Synthetic[🧬 12. llm-synthetic-data<br/>Evol-Instruct + MinHash LSH Deduplication] --> Eval[📊 11. llm-eval-suite<br/>Atomic Claim Decomposition + Cohen's Kappa]
+        Synthetic[🧬 11. llm-synthetic-data<br/>Evol-Instruct + MinHash LSH Deduplication] --> Eval[📊 10. llm-eval-suite<br/>Atomic Claim Decomposition + Cohen's Kappa]
     end
 
     subgraph "Fundamentals & Model Pre-Training"
-        CreateModel[🧠 13. llm-create-model<br/>Decoder-Only Mini-GPT PyTorch + Top-P Sampling]
+        CreateModel[🧠 12. llm-create-model<br/>Decoder-Only Mini-GPT PyTorch + Top-P Sampling]
     end
 ```
 
 ---
 
-## 💎 Detailed Breakdown of the 15 Projects by Domain
+## 💎 Detailed Breakdown of the 14 Projects by Domain
 
 ---
 
@@ -153,36 +152,24 @@ graph TD
 
 ---
 
-### 🔍 2. Advanced RAG, Cognitive Memory & Semantic Routing
+### 🔍 2. Tri-Modal Agentic GraphRAG, Cognitive Memory & Semantic Routing
 
 ---
 
-#### 2.1 [**`llm-rag`**](https://github.com/cayoesn/llm-rag)
-> **High-Precision RAG Pipeline with O(N log K) Min-Heaps, RRF & Cross-Encoder**
+#### 2.1 [**`llm-agentic-graphrag`**](https://github.com/cayoesn/llm-agentic-graphrag)
+> **100% Open-Source Agentic Tri-Modal GraphRAG, Multi-Format ONNX OCR & 3-Tier Cognitive Memory Platform**
 
-- 🎯 **What it does:** Executes high-precision semantic and contextual retrieval over enterprise knowledge bases, outperforming naive RAG setups that retrieve generic or off-target chunks.
+- 🎯 **What it does:** Unifies an autonomous **LangGraph** conversational agent with **short-term & long-term cognitive memory**, a **security-hardened 7+ format OCR & recursive `.zip` ingestion pipeline**, **OpenSearch Apache 2.0 hybrid search**, **Neo4j Community multi-hop GraphRAG**, full resource-level observability, and an automated **4-way RAG evaluation & ablation suite**—running entirely locally on CPU in ~2.6 GiB RAM.
 - ⚙️ **Architecture & Key Mechanisms:**
-  - **O(N log K) Min-Heap Top-K Selection**: Extracts top-ranked documents efficiently without paying the full sorting overhead across the entire index.
-  - **Reciprocal Rank Fusion (RRF)**: Blends dense vector retrieval, sparse retrieval, and lexical keyword matching into a single balanced ranking.
-  - **Async HyDE (Hypothetical Document Embeddings)**: Synthesizes a hypothetical answer to project the query into the same embedding manifold as authoritative target documents.
-  - **Cross-Encoder Reranking & Context Compression**: Scores final candidates with a cross-encoder and strips irrelevant spans before prompt assembly.
-- 🛠️ **Tech Stack:** Python 3.12, Qdrant, Sentence-Transformers, Cross-Encoder, FastAPI, Pydantic v2.
+  - **Multi-Format Ingestion & ONNX OCR Pipeline (`RapidOCR` + `ZipSafetyGuard`)**: Extracts and indexes **7+ extensions** (native & image-only scanned `.pdf`, `.png/.jpg/.tiff`, `.docx`, `.xlsx/.csv`, `.pptx`, `.md/.txt/.html`, and recursive `.zip` bundles containing nested documents/images) with in-memory guards against **Zip Slip**, **Zip Bombs**, and excessive nesting depth, plus layout-aware chunking with SHA-256 deduplication.
+  - **Tri-Modal Hybrid Retrieval (OpenSearch BM25 + HNSW kNN + Neo4j GraphRAG)**: Combines Portuguese/English BM25 lexical search and **FastEmbed ONNX** (`multilingual-e5-small`) HNSW dense vectors in **OpenSearch 2.18** with **Neo4j** entity/relation extraction, modularity community detection, and 2-hop Cypher traversal—fused via **Weighted Tri-Modal RRF** O(D+S+G+N log K), async **HyDE**, O(N log K) min-heap reranking, and O(S log M) chronological compression.
+  - **Dual-Layer 3-Tier Cognitive Memory (Redis + PostgreSQL + Ebbinghaus + SIMD MMR)**: Pairs per-session **Redis** working memory & O(1) LRU semantic caching with tenant-isolated **PostgreSQL** long-term memory (Episodic, Consolidated Insights + persistent `UserProfile`, and Global Principles), governed by the **Ebbinghaus Forgetting Curve** with spaced-repetition reinforcement and vectorized NumPy **MMR** diversification O(K * N).
+  - **Audit-Grade Observability, Guardrails & 4-Way RAG Evaluation**: Instruments every LangGraph node, memory operation, OCR page, and retrieval channel via **OpenTelemetry -> Arize Phoenix**, **Prometheus**, pre-provisioned **Grafana** dashboards, and inline `telemetry_summary` payloads; defends against direct/indirect prompt injection & PII leaks; and ships a 10-case golden corpus benchmark verifying **1.0000 Recall@5**, **0.9333 MRR**, **0.9500 NDCG@5**, and **1.0000 Atomic Faithfulness** across `bm25_only`, `vector_only`, `hybrid`, and `tri_modal` modes.
+- 🛠️ **Tech Stack:** Python 3.12, LangGraph, OpenSearch 2.18 (Apache 2.0), Neo4j 5.26 Community, PostgreSQL 16, Redis 7, RapidOCR ONNX, FastEmbed ONNX, Ollama (`qwen2.5:1.5b`), OpenTelemetry, Arize Phoenix, Prometheus, Grafana, FastAPI, Pydantic v2, Docker Compose.
 
 ---
 
-#### 2.2 [**`llm-agent-memory`**](https://github.com/cayoesn/llm-agent-memory)
-> **Long-Term Cognitive Memory Engine with Ebbinghaus Decay & SIMD NumPy MMR**
-
-- 🎯 **What it does:** Manages long-term conversational memory for AI assistants, retaining high-signal user preferences and facts while pruning noise and stale entries to preserve context window efficiency.
-- ⚙️ **Architecture & Key Mechanisms:**
-  - **Continuous Retention Decay (Ebbinghaus Curve)**: Decays memory salience as elapsed time without recall increases, while reinforcing stability whenever a memory is accessed or confirmed.
-  - **Vectorized NumPy Diversity Selection (MMR)**: Selects relevant yet non-redundant facts for the final prompt via matrix-level Maximal Marginal Relevance computation.
-  - **Three-Tier Memory Architecture**: Promotes hot episodic memories cached in Redis into consolidated long-term vector clusters in Qdrant.
-- 🛠️ **Tech Stack:** Python 3.12, Qdrant, Redis, NumPy, FastAPI, Pydantic v2.
-
----
-
-#### 2.3 [**`llm-semantic-router`**](https://github.com/cayoesn/llm-semantic-router)
+#### 2.2 [**`llm-semantic-router`**](https://github.com/cayoesn/llm-semantic-router)
 > **Cascade Semantic Router with Sub-5ms O(1) LRU Semantic Cache**
 
 - 🎯 **What it does:** Classifies incoming request intent semantically to serve recurring queries immediately from cache or route them to the most cost-effective model capable of fulfilling the task.
@@ -309,9 +296,9 @@ graph TD
 | **Level-2 MLOps & Multimodal LLMOps** | Feast Feature Store (Parquet & Redis PIT), DVC & CML, MLflow Registry, Apache Airflow, Kubeflow Pipelines, Whisper ASR (VAD/WER/SNR), ONNX Runtime INT8, Multimodal RAGAS |
 | **System-1 Decision & Statistical Calibration** | Single-Pass Non-Autoregressive Inference (Jev), Choice/Noul/Score Primitives, RLCD Calibration (ECE/Brier/Platt), JevEval Inline RAG |
 | **Agent Frameworks & Distributed Protocols** | Model Context Protocol (MCP SDK v2.3+, Streamable HTTP, SEP-1865 `ui://` Apps, SEP-1686 Tasks), Google Antigravity (AGY) SDK, LangGraph, FIPA Contract Net Protocol, W3C CloudEvents, Topological DAG Execution (`graphlib`), Mem0 |
-| **Vector Databases & Retrieval Engines** | Qdrant, Redis (Semantic Cache & Online Store), HyDE, Reciprocal Rank Fusion (RRF), Cross-Encoders, NetworkX Graph-RAG (PPR), Vectorized NumPy MMR |
-| **Security, Moderation & Guardrails** | OAuth 2.1 + PKCE (`S256`) & CIMD Step-Up Auth, Llama-Guard 3, Reversible Single-Pass PII Vault, Anti-Jailbreak & Base64 Payload Inspection, HMAC/SHA-256 Tamper-Evident Audit Chains, GDPR/LGPD Privacy Governance |
-| **LLMOps, Evaluation & Observability** | RAGAS, DeepEval, G-Eval CoT, Atomic Claim Decomposition, Cohen's Kappa, Langfuse, OpenTelemetry, MLflow, Prometheus, Grafana |
+| **Search, GraphRAG & Cognitive Memory** | OpenSearch 2.18 (BM25 + HNSW kNN + Hybrid Pipelines), Neo4j Community (Cypher Multi-Hop GraphRAG & Communities), PostgreSQL 16, Qdrant, Redis (Working Memory & Semantic Cache), RapidOCR & FastEmbed ONNX, HyDE, Tri-Modal RRF, Ebbinghaus Decay, Vectorized NumPy MMR |
+| **Security, Moderation & Guardrails** | OAuth 2.1 + PKCE (`S256`) & CIMD Step-Up Auth, Llama-Guard 3, Reversible Single-Pass PII Vault, Anti-Jailbreak, Indirect Prompt-Injection Defense, Safe ZIP Guards & HMAC/SHA-256 Audit Chains |
+| **LLMOps, Evaluation & Observability** | 4-Way RAG Ablation (Recall@K/MRR/NDCG), RAGAS, DeepEval, G-Eval CoT, Atomic Claim Decomposition, Cohen's Kappa, Arize Phoenix, Langfuse, OpenTelemetry, MLflow, Prometheus, Grafana |
 | **Software Engineering & Runtime** | Python 3.12, FastAPI (REST & WebSocket), Concurrent AsyncIO, Pydantic v2, PyTorch, NumPy BLAS/SIMD, Kubernetes (HPA/VPA), Docker & Docker Compose, Ruff, Mypy Strict |
 
 ---
