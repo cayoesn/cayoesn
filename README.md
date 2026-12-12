@@ -22,7 +22,7 @@ This portfolio brings together **14 complete, standalone engineering ecosystems*
 - **Factual Safety, Moderation & Guardrails**: Direct and indirect prompt-injection defense, Llama-Guard 3 risk classification, single-pass O(|T|) reversible PII redaction, and Base64 payload inspection.
 - **Non-Autoregressive System-1 Neural Decision & Calibration**: Single-pass inference under 5 ms with zero metered output tokens, structured decision primitives (`choice`, `noul`, `score`), post-hoc RLCD calibration, and inline RAG verification (`JevEval`).
 - **Level-2 MLOps & Open-Source Multimodal LLMOps**: End-to-end predictive and generative lifecycle governance unifying **Feast Feature Store**, **DVC/CML**, **MLflow**, **Apache Airflow**, **Kubeflow**, **Whisper ASR**, **ONNX Runtime**, and concurrent **Text, Audio, Image, and Video** fusion with cross-modal synergy detection, automated drift-triggered retraining, and FinOps/GDPR/LGPD governance.
-- **Statistical Evaluation, Synthetic Data & Deep Learning Fundamentals**: Atomic Claim Decomposition, inter-rater agreement via Cohen's Kappa, sub-quadratic O(N * K) MinHash LSH deduplication, and from-scratch PyTorch Decoder-Only Transformers with Causal Self-Attention and Nucleus (Top-P) sampling.
+- **Statistical Evaluation, Gold-Standard Post-Training (Fine-Tuning) & Deep Learning Fundamentals**: Atomic Claim Decomposition, inter-rater agreement via Cohen's Kappa, real end-to-end **DoRA + rsLoRA + NEFTune Completion-Only SFT → RPO-Stabilized DPO → GGUF `Q8_0` / Ollama** post-training with **89.87% prompt token compression** and **99.86% FinOps cost arbitrage**, plus from-scratch PyTorch Decoder-Only Transformers with Causal Self-Attention and Nucleus (Top-P) sampling.
 
 ---
 
@@ -40,7 +40,7 @@ This portfolio brings together **14 complete, standalone engineering ecosystems*
 | **08** | [**`llm-llmops`**](#31-llm-llmops) | Enterprise AI Gateway & LLMOps | O(1) Token Bucket, Circuit Breaker & Quality Gates | Langfuse, Token Bucket, FastAPI |
 | **09** | [**`llm-guardrails-proxy`**](#32-llm-guardrails-proxy) | Factual Safety & Moderation | Single-Pass O(\|T\|) Regex, Atomic De-Anonymizer & Llama-Guard | Llama-Guard 3, PII Vault, FastAPI |
 | **10** | [**`llm-eval-suite`**](#41-llm-eval-suite) | Offline Evaluation & LLM Judges | Atomic Claim Decomposition & Cohen's Kappa | RAGAS, DeepEval, G-Eval CoT, FastAPI |
-| **11** | [**`llm-synthetic-data`**](#42-llm-synthetic-data) | Synthetic Data & Curation | Sub-Quadratic MinHash LSH O(N * K) & Anti-Loop Filter | Evol-Instruct, MinHash LSH, QLoRA |
+| **11** | [**`llm-finetuning`**](#42-llm-finetuning) | Post-Training, Fine-Tuning & FinOps | DoRA + rsLoRA, NEFTune, RPO-DPO, MinHash LSH & GGUF `Q8_0` | PyTorch, PEFT, TRL, Ollama, MLflow |
 | **12** | [**`llm-create-model`**](#43-llm-create-model) | Neural Networks & Pre-Training | Decoder-Only Transformer, Causal Attention & Top-P | PyTorch, RMSNorm, MLflow, FastAPI |
 | **13** | [**`llm-jev-engine`**](#51-llm-jev-engine) | System-1 Neural Decision & Calibration | Choice/Noul/Score Primitives, RLCD Calibration & JevEval | NumPy SIMD, FastAPI, Pydantic v2, Prometheus |
 | **14** | [**`llm-mlops-multimodal-platform`**](#61-llm-mlops-multimodal-platform) | Level-2 MLOps & Multimodal LLMOps | Feast PIT Join O(Q log M), PSI/KS Drift, LoRA & Audio/Video/ONNX Fusion | Feast, DVC/CML, MLflow, Airflow, Whisper, ONNX |
@@ -73,8 +73,8 @@ graph TD
         Router --> OmniPulse[🎙️ 14. llm-mlops-multimodal-platform<br/>MLOps Level-2 + Multimodal Audio/Video/Vision LLMOps]
     end
 
-    subgraph "Offline Evaluation & Synthetic Data"
-        Synthetic[🧬 11. llm-synthetic-data<br/>Evol-Instruct + MinHash LSH Deduplication] --> Eval[📊 10. llm-eval-suite<br/>Atomic Claim Decomposition + Cohen's Kappa]
+    subgraph "Offline Evaluation & Post-Training (Fine-Tuning)"
+        FineTuning[🔬 11. llm-finetuning<br/>DoRA/rsLoRA SFT → RPO-DPO → GGUF Q8_0 Ollama] --> Eval[📊 10. llm-eval-suite<br/>Atomic Claim Decomposition + Cohen's Kappa]
     end
 
     subgraph "Fundamentals & Model Pre-Training"
@@ -208,7 +208,7 @@ graph TD
 
 ---
 
-### 📊 4. Offline Evaluation, Synthetic Data & AI Fundamentals
+### 📊 4. Offline Evaluation, Post-Training (Fine-Tuning) & AI Fundamentals
 
 ---
 
@@ -224,15 +224,15 @@ graph TD
 
 ---
 
-#### 4.2 [**`llm-synthetic-data`**](https://github.com/cayoesn/llm-synthetic-data)
-> **Automated Synthetic Dataset Generator & Curator with Sub-Quadratic MinHash LSH & Anti-Loop Filtering**
+#### 4.2 [**`llm-finetuning`**](https://github.com/cayoesn/llm-finetuning)
+> **Production-Grade Post-Training & FinOps Cost-Reduction Pipeline — DoRA/rsLoRA SFT → RPO-Stabilized DPO → GGUF `Q8_0` Ollama & Multi-Turn Agentic Benchmark**
 
-- 🎯 **What it does:** Generates and curates high-quality synthetic training corpora for LLM fine-tuning, eliminating near-duplicates and repetitive generation artifacts.
+- 🎯 **What it does:** Proves **FinOps via Fine-Tuning** end-to-end by baking e-commerce sales persona, product catalog, strict discount policies, structured JSON output contracts, and single-task focus directly into the weights of a compact local model (`Qwen2.5-0.5B-Instruct`) served via **Ollama**—eliminating bloated system prompts and frontier API inference costs.
 - ⚙️ **Architecture & Key Mechanisms:**
-  - **Sub-Quadratic O(N * K) MinHash LSH Deduplication**: Applies min-wise permutations and locality-sensitive banding to identify near-duplicate samples without quadratic all-pairs comparisons.
-  - **Repetition Degeneration Filter**: Detects looping n-gram sequences produced by poorly calibrated sampling and automatically drops degraded samples.
-  - **Evol-Instruct Synthesis**: Applies breadth and depth complexity mutations to seed instructions, emitting clean datasets formatted for supervised fine-tuning (**QLoRA**).
-- 🛠️ **Tech Stack:** Python 3.12, MinHash LSH, Evol-Instruct, QLoRA, FastAPI, Pydantic v2.
+  - **Curated Fictitious Data Factory & Zero-Leakage Gate**: Generates English single-turn and multi-turn e-commerce dialogues + `(chosen, rejected)` preference pairs curated with banded **MinHash LSH** O(N * K) deduplication, anti-loop filtering, SHA-256 manifests, and strict zero-leakage verification against 18 held-out agentic scenarios.
+  - **Gold-Standard Post-Training Engine (`PEFT` + `TRL` + `MLflow`)**: Runs **DoRA + rsLoRA** across all 7 linear layers (`1.81%` trainable params), **NEFTune** ($\alpha=5.0$), and **Completion-Only Loss Masking** (`SFTTrainer`), followed by reference-free **RPO-Stabilized DPO** (`loss_type=["sigmoid", "sft"]`, fixing DPO likelihood displacement / EOS collapse), with deterministic **GRPO/RLVR** reward verifiers and automatic **4-bit NF4 QLoRA** on CUDA (plus native AVX2 FP32 auto-detection yielding a 261x CPU speedup over emulated BF16).
+  - **Strict `Q8_0` Parity GGUF Export & Multi-Turn Agentic FinOps Benchmark**: Merges weights via `merge_and_unload()`, exports pure-Python `Q8_0` GGUF (`531 MB`) into Dockerized **Ollama**, and benchmarks 3 live arms (`Base + Fat Prompt` vs. `Base + Lean Prompt` vs. `Fine-Tuned + Lean Prompt`) at `temperature=0.0`—delivering **84.34% Overall Sales Score** (vs. **7.18%** Base Fat / **0.00%** Base Lean), **100% valid JSON** & **100% adversarial discount defense**, **89.87% prompt token reduction**, **3.69x faster TTFT**, and **99.86% projected cost savings** vs. frontier APIs (while transparently documenting over-refusal and catalog-staleness trade-offs).
+- 🛠️ **Tech Stack:** Python 3.12, PyTorch, HuggingFace Transformers, PEFT (DoRA/rsLoRA), TRL (SFT/DPO/GRPO), GGUF (`llama.cpp`), Ollama, MLflow 3.x, FastAPI, Pydantic v2, Docker Compose.
 
 ---
 
@@ -298,6 +298,7 @@ graph TD
 | **Agent Frameworks & Distributed Protocols** | Model Context Protocol (MCP SDK v2.3+, Streamable HTTP, SEP-1865 `ui://` Apps, SEP-1686 Tasks), Google Antigravity (AGY) SDK, LangGraph, FIPA Contract Net Protocol, W3C CloudEvents, Topological DAG Execution (`graphlib`), Mem0 |
 | **Search, GraphRAG & Cognitive Memory** | OpenSearch 2.18 (BM25 + HNSW kNN + Hybrid Pipelines), Neo4j Community (Cypher Multi-Hop GraphRAG & Communities), PostgreSQL 16, Qdrant, Redis (Working Memory & Semantic Cache), RapidOCR & FastEmbed ONNX, HyDE, Tri-Modal RRF, Ebbinghaus Decay, Vectorized NumPy MMR |
 | **Security, Moderation & Guardrails** | OAuth 2.1 + PKCE (`S256`) & CIMD Step-Up Auth, Llama-Guard 3, Reversible Single-Pass PII Vault, Anti-Jailbreak, Indirect Prompt-Injection Defense, Safe ZIP Guards & HMAC/SHA-256 Audit Chains |
+| **Post-Training, Fine-Tuning & FinOps** | PyTorch, HuggingFace Transformers, PEFT (DoRA, rsLoRA, QLoRA NF4), TRL (Completion-Only SFT, RPO-DPO, GRPO/RLVR), NEFTune, GGUF (`llama.cpp`), Ollama, MinHash LSH Curation |
 | **LLMOps, Evaluation & Observability** | 4-Way RAG Ablation (Recall@K/MRR/NDCG), RAGAS, DeepEval, G-Eval CoT, Atomic Claim Decomposition, Cohen's Kappa, Arize Phoenix, Langfuse, OpenTelemetry, MLflow, Prometheus, Grafana |
 | **Software Engineering & Runtime** | Python 3.12, FastAPI (REST & WebSocket), Concurrent AsyncIO, Pydantic v2, PyTorch, NumPy BLAS/SIMD, Kubernetes (HPA/VPA), Docker & Docker Compose, Ruff, Mypy Strict |
 
